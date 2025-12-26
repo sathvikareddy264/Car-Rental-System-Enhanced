@@ -85,14 +85,28 @@ class Rental {
     public int getDays() {
         return days;
     }
+
+    public double calculateTotalCost() {
+          return car.calculatePrice(days);
+    }
+
+    public void printReceipt() {
+        System.out.println("----- RENTAL RECEIPT -----");
+        System.out.println("Customer: " + customer.getName());
+        System.out.println("Car: " + car.getBrand());
+        System.out.println("Days: " + days);
+        System.out.println("Total Cost: ₹" + calculateTotalCost());
+        System.out.println("--------------------------");
+    }
 }
 
-class CarRentalSystem {
+
+class CarRentalSystemApp{
     private List<Car> cars;
     private List<Customer> customers;
     private List<Rental> rentals;
 
-    public CarRentalSystem() {
+    public CarRentalSystemApp() {
         cars = new ArrayList<>();
         customers = new ArrayList<>();
         rentals = new ArrayList<>();
@@ -117,21 +131,24 @@ class CarRentalSystem {
     }
 
     public void returnCar(Car car) {
-        car.returnCar();
-        Rental rentalToRemove = null;
-        for (Rental rental : rentals) {
-            if (rental.getCar() == car) {
-                rentalToRemove = rental;
-                break;
-            }
-        }
-        if (rentalToRemove != null) {
-            rentals.remove(rentalToRemove);
+    Rental rentalToRemove = null;
 
-        } else {
-            System.out.println("Car was not rented.");
+    for (Rental rental : rentals) {
+        if (rental.getCar() == car) {
+            rentalToRemove = rental;
+            break;
         }
     }
+
+    if (rentalToRemove != null) {
+        car.returnCar();              // ✅ ADD HERE
+        rentals.remove(rentalToRemove);
+        System.out.println("Car returned successfully.");
+    } else {
+        System.out.println("Car was not rented.");
+    }
+ }
+
 
     public void menu() {
         Scanner scanner = new Scanner(System.in);
@@ -241,7 +258,8 @@ class CarRentalSystem {
 }
 public class Main{
     public static void main(String[] args) {
-        CarRentalSystem rentalSystem = new CarRentalSystem();
+        CarRentalSystemApp rentalSystem = new CarRentalSystemApp
+();
 
         Car car1 = new Car("C001", "Toyota", "Camry", 60.0); // Different base price per day for each car
         Car car2 = new Car("C002", "Honda", "Accord", 70.0);
